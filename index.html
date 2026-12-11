@@ -4,150 +4,172 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pépito Store</title>
-<meta name="claude:search" content="Une boutique d'applis Android perso, façon Play Store, qui liste les applis Pépito publiées sur GitHub. Chaque appli a sa fiche avec icône, description, version et un bouton pour l'installer ou l'ajouter à Obtainium pour les mises à jour automatiques. Thème noir, rouge et blanc cassé avec la mascotte Pépito.">
-<meta name="theme-color" content="#e3262b">
+<meta name="claude:search" content="Une boutique d'applis Android perso avec l'interface d'un magasin d'applis mobile : barre de recherche, catégories, carrousel d'applis et fiche détaillée avec un gros bouton vert Installer. Elle liste les applis Pépito publiées sur GitHub et permet de les installer ou de les ajouter à Obtainium pour les mises à jour automatiques.">
+<meta name="theme-color" content="#ffffff">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-/* VOICE  : un copain qui te file ses applis, direct et chaleureux, zéro jargon.
-   IDEA   : une vitrine de magasin d'applis, comme le Play Store, mais aux couleurs de Pépito.
-   PICTURE: Pépito en grand sur un aplat rouge, avec l'appli mise en avant posée devant lui.
-   COLOUR : rouge Pépito #e3262b, noir chaud, blanc cassé #f2ebe1 (les couleurs du logo).
-   TYPE   : Archivo 900 pour les titres, Archivo 400/500 pour le texte. LAYOUT: bandeau rouge, grille de fiches, 3 étapes. */
-:root{color-scheme:light dark;--bg:light-dark(#f2ebe1,#0f0c0c);--card:light-dark(#fffaf3,#1b1617);--ink:light-dark(#1a1415,#f2ebe1);--mute:light-dark(#6b605b,#a59a93);--line:light-dark(#e0d5c8,#2e2627);--red:#e3262b;--red2:#b81c21}
+/* VOICE  : celle d'un magasin d'applis Android, sobre et efficace, en français simple.
+   IDEA   : l'appli magasin d'Android dans sa mise en page, avec le logo Pépito Store.
+   PICTURE: la grande carte « À la une » en tête, puis la fiche plein écran de chaque appli.
+   COLOUR : blanc, gris d'interface, vert d'action #01875f ; nuit #131314.
+   TYPE   : Roboto 400/500/700. LAYOUT: barre du haut, puces, carrousel, liste, barre du bas. */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#131314);--sf:light-dark(#f1f3f4,#1e1f20);--ink:light-dark(#1f1f1f,#e3e3e3);--mute:light-dark(#5f6368,#a8abaf);--line:light-dark(#dadce0,#3c4043);--g:light-dark(#01875f,#5bd1a2);--gon:light-dark(#fff,#00382a);--gsoft:light-dark(#e6f4ea,#0f3a2b)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-weight:900;line-height:1.05;text-wrap:balance;margin:0}
-.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
-.wrap{max-width:1180px;margin:0 auto}
-a{color:inherit}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;font:700 15px Archivo,sans-serif;text-decoration:none;border:2px solid transparent;cursor:pointer;white-space:nowrap}
-.btn:focus-visible,.card:focus-visible{outline:3px solid var(--red);outline-offset:3px}
-.btn.main{background:var(--red);color:#fff}.btn.main:hover{background:var(--red2)}
-.btn.ghost{border-color:currentColor;background:transparent;color:inherit}
-.btn[aria-disabled=true]{opacity:.45;pointer-events:none}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Roboto,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;font-weight:500;line-height:1.2}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 max(4vw,16px)}
+.ic{border-radius:22%;object-fit:cover;flex:none;background:var(--sf);box-shadow:0 1px 3px rgba(0,0,0,.18)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 22px;border-radius:999px;font:500 15px Roboto,sans-serif;border:1px solid transparent;cursor:pointer;white-space:nowrap}
+.btn.go{background:var(--g);color:var(--gon)}
+.btn.out{border-color:var(--line);color:var(--g);background:transparent}
+.btn[aria-disabled=true]{opacity:.4;pointer-events:none}
+:focus-visible{outline:3px solid var(--g);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 
 <style>
-.top{background:var(--red);color:#fff;padding-bottom:0;overflow:hidden}
-.bar{display:flex;align-items:center;gap:12px;font-weight:900;font-size:20px}
-.bar img{width:40px;height:40px;border-radius:12px;background:#000}
-.bar small{margin-left:auto;font:500 14px Archivo,sans-serif;opacity:.85}
-.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(20px,4vw,56px);align-items:end;margin-top:clamp(24px,4vw,48px)}
-.hero h1{font-size:clamp(34px,5.4vw,52px)}
-.hero p.lead{font-size:17px;max-width:34em;margin:14px 0 26px;opacity:.95}
-.mascot{position:relative;align-self:end;justify-self:center;width:min(100%,380px)}
-.mascot img{display:block;width:100%;height:auto;border-radius:28px;filter:drop-shadow(0 18px 30px rgba(0,0,0,.35))}
-.feat{background:#140f10;color:#f2ebe1;border-radius:22px 22px 0 0;padding:22px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center;box-shadow:0 -10px 40px rgba(0,0,0,.25)}
-.feat .ic{width:76px;height:76px}
-.feat .tag{font-size:13px;color:#ffb3b5;font-weight:700}
-.feat h2{font-size:26px;margin:2px 0 4px}
-.feat p{margin:0;color:#c9bfb8;font-size:15px}
-.feat .acts{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px}
-.feat .ghost{color:#f2ebe1}
-.ic{border-radius:22%;object-fit:cover;background:#000;flex:none;box-shadow:0 2px 0 rgba(255,255,255,.08) inset,0 6px 16px rgba(0,0,0,.25)}
-@media(max-width:760px){.hero{grid-template-columns:1fr}.mascot{width:min(70%,260px);order:-1;margin-bottom:-10px}}
+.appbar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.appbar .wrap{display:flex;align-items:center;gap:14px;height:68px}
+.brand{display:flex;align-items:center;gap:10px;font-size:20px;color:var(--mute);white-space:nowrap;cursor:pointer;background:none;border:0;padding:0}
+.brand img{width:44px;height:44px;border-radius:50%;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.brand b{color:var(--ink);font-weight:500}
+.search{flex:1;display:flex;align-items:center;gap:10px;background:var(--sf);border-radius:999px;padding:0 16px;height:48px;max-width:560px;margin-left:auto}
+.search svg{flex:none;fill:var(--mute)}
+.search input{flex:1;border:0;background:transparent;font:16px Roboto,sans-serif;color:var(--ink);outline:none;height:100%}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:14px 0 4px;scrollbar-width:none}
+.chip{flex:none;border:1px solid var(--line);background:var(--bg);border-radius:8px;height:36px;padding:0 14px;cursor:pointer;font-size:14px;font-weight:500;color:var(--mute)}
+.chip[aria-pressed=true]{background:var(--gsoft);border-color:transparent;color:var(--ink)}
+@media(max-width:640px){.brand span{display:none}.appbar .wrap{gap:10px}}
 </style>
-<header class="band top">
+<header class="appbar">
   <div class="wrap">
-    <div class="bar"><img id="logoS" alt=""> Pépito Store <small id="state">Chargement…</small></div>
-    <div class="hero">
-      <div>
-        <h1>Les applis de Pépito, direct sur ton Android</h1>
-        <p class="lead">Installe une appli une fois. Ensuite, chaque mise à jour arrive toute seule sur ton téléphone, sans qu'on s'envoie de fichier.</p>
-        <article class="feat" id="feat" aria-live="polite"></article>
-      </div>
-      <div class="mascot"><img id="logoL" alt="Pépito, la mascotte du store"></div>
-    </div>
+    <button class="brand" data-go="home" aria-label="Pépito Store, accueil"><img src="logo.webp" alt=""><span><b>Pépito</b> Store</span></button>
+    <label class="search"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 14h-.8l-.3-.3A6.5 6.5 0 1 0 9.5 16a6.5 6.5 0 0 0 4.2-1.6l.3.3v.8l5 5 1.5-1.5-5-5zm-6 0a4.5 4.5 0 1 1 0-9 4.5 4.5 0 0 1 0 9z"/></svg><input id="q" type="search" placeholder="Rechercher des applis" aria-label="Rechercher des applis" autocomplete="off"></label>
   </div>
 </header>
 
 <style>
-.head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:20px}
-.head h2{font-size:32px}.head span{color:var(--mute);font-size:15px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:18px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;cursor:pointer;transition:transform .15s}
-.card:hover{transform:translateY(-2px)}
-.card .ic{width:64px;height:64px}
-.card h3{font-size:20px}
-.card .cat{color:var(--mute);font-size:14px}
-.card p{margin:6px 0 0;font-size:15px}
-.card .meta{grid-column:1/-1;display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:14px;color:var(--mute)}
-.card .meta .btn{margin-left:auto}
-.pill{display:inline-block;background:var(--red);color:#fff;border-radius:999px;padding:1px 9px;font-size:13px;font-weight:700}
-.soon{background:var(--line);color:var(--ink)}
-.empty{color:var(--mute);padding:30px;border:2px dashed var(--line);border-radius:20px;text-align:center}
+#home{padding-bottom:100px}
+.sec{margin-top:26px}
+.sec h2{font-size:20px;margin-bottom:14px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.sec h2 small{font-size:14px;color:var(--mute);font-weight:400}
+.rail{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;scrollbar-width:thin}
+.hero{flex:0 0 min(86%,520px);scroll-snap-align:start;border-radius:20px;overflow:hidden;cursor:pointer;background:var(--sf);text-align:left;border:0;padding:0}
+.hero .art{height:200px;display:grid;place-items:center;background:var(--c);position:relative}
+.hero .art::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 30% 20%,rgba(255,255,255,.28),transparent 60%)}
+.hero .art .ic{width:112px;height:112px;border-radius:24%;box-shadow:0 10px 30px rgba(0,0,0,.35);position:relative;z-index:1}
+.hero .row{display:flex;align-items:center;gap:12px;padding:14px 16px}
+.hero .row .ic{width:48px;height:48px}
+.hero .row div{flex:1}
+.hero .t{font-weight:500}.hero .s{color:var(--mute);font-size:14px}
+.tiles{display:grid;grid-auto-flow:column;grid-auto-columns:112px;gap:14px;overflow-x:auto;padding-bottom:6px}
+.tile{cursor:pointer;background:none;border:0;padding:0;text-align:left}
+.tile .ic{width:112px;height:112px;display:block}
+.tile .t{font-size:14px;margin-top:8px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.tile .s{font-size:13px;color:var(--mute)}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:4px 24px}
+.item{display:flex;align-items:center;gap:14px;padding:10px 8px;border-radius:14px;cursor:pointer;background:none;border:0;text-align:left;width:100%}
+.item:hover{background:var(--sf)}
+.item .ic{width:64px;height:64px}
+.item .t{font-weight:500}.item .s{font-size:14px;color:var(--mute)}
+.new{display:inline-block;background:var(--gsoft);color:var(--g);font-size:12px;font-weight:500;border-radius:6px;padding:0 6px;margin-left:6px;vertical-align:2px}
+.none{color:var(--mute);padding:40px 0;text-align:center}
+.offline{margin-top:18px;font-size:13px;color:var(--mute)}
 </style>
-<main class="band">
-  <div class="wrap">
-    <div class="head"><h2>Toutes les applis</h2><span id="count"></span></div>
-    <div class="grid" id="grid"></div>
-    <p class="cat" id="note" style="color:var(--mute);font-size:14px;margin-top:14px"></p>
+<main id="home" class="wrap">
+  <nav class="chips" id="chips" aria-label="Catégories"></nav>
+  <div id="pour">
+    <section class="sec"><h2>À la une</h2><div class="rail" id="rail"></div></section>
+    <section class="sec"><h2>Mis à jour récemment</h2><div class="tiles" id="tiles"></div></section>
+  </div>
+  <section class="sec"><h2><span id="lt">Toutes les applis</span><small id="count"></small></h2><div class="list" id="list"></div></section>
+  <p class="offline" id="note"></p>
+</main>
+
+<style>
+#fiche{padding-bottom:110px}
+.back{display:inline-flex;align-items:center;gap:6px;height:44px;margin:10px 0 0 -10px;padding:0 10px;border:0;background:none;border-radius:999px;cursor:pointer;color:var(--mute);font-size:15px}
+.back:hover{background:var(--sf)}
+.fh{display:flex;gap:20px;align-items:center;margin-top:12px}
+.fh .ic{width:96px;height:96px}
+.fh h1{font-size:clamp(26px,4vw,34px)}
+.dev{color:var(--g);font-weight:500;margin-top:4px}
+.dev+div{color:var(--mute);font-size:14px}
+.stats{display:flex;margin:22px 0;overflow-x:auto}
+.stats div{flex:1 0 86px;text-align:center;padding:0 12px;border-left:1px solid var(--line)}
+.stats div:first-child{border-left:0}
+.stats b{display:block;font-weight:500;white-space:nowrap}.stats span{font-size:13px;color:var(--mute);white-space:nowrap}
+.acts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;max-width:560px}
+.acts .btn{width:100%}
+.hint{font-size:13px;color:var(--mute);margin:10px 0 0;max-width:560px}
+.blk{margin-top:30px;max-width:720px}
+.blk h2{font-size:20px;margin-bottom:10px}
+.blk p{margin:0;color:var(--mute)}
+.blk ul{margin:12px 0 0;padding-left:20px;color:var(--mute)}
+.blk li{margin:3px 0}
+.notes{white-space:pre-wrap}
+.cat2{display:inline-block;margin-top:14px;border:1px solid var(--line);border-radius:8px;padding:4px 12px;font-size:14px;color:var(--mute)}
+.info{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 24px;font-size:15px;margin:0}
+.info dt{color:var(--mute)}.info dd{margin:0}
+.info a{color:var(--g);overflow-wrap:anywhere}
+@media(max-width:520px){.fh .ic{width:72px;height:72px}.acts{grid-template-columns:1fr}}
+</style>
+<main id="fiche" class="wrap" hidden aria-live="polite"></main>
+
+<style>
+#aide{padding-bottom:110px}
+#aide h1{font-size:28px;margin:22px 0 6px}
+#aide>p{color:var(--mute);margin:0 0 20px}
+.steps{display:grid;gap:12px;max-width:720px}
+.step{display:flex;gap:16px;background:var(--sf);border-radius:18px;padding:18px}
+.step .n{flex:none;width:36px;height:36px;border-radius:50%;background:var(--g);color:var(--gon);display:grid;place-items:center;font-weight:700}
+.step b{display:block;font-weight:500;margin-bottom:2px}
+.step p{margin:0 0 10px;color:var(--mute);font-size:15px}
+.step p:last-child{margin:0}
+</style>
+<main id="aide" class="wrap" hidden>
+  <h1>Comment ça marche</h1>
+  <p>Trois minutes, une seule fois, et tes applis se mettent à jour toutes seules.</p>
+  <div class="steps">
+    <div class="step"><span class="n">1</span><div><b>Installe Obtainium</b><p>C'est l'appli qui surveille les applis Pépito et te prévient des mises à jour. Prends le fichier <em>app-arm64-v8a-release.apk</em>.</p><a class="btn out" href="https://github.com/ImranR98/Obtainium/releases/latest">Télécharger Obtainium</a></div></div>
+    <div class="step"><span class="n">2</span><div><b>Ajoute les applis</b><p>Ouvre la fiche d'une appli ici, puis « Mises à jour auto ». Obtainium s'ouvre : appuie sur « Ajouter », puis « Installer ».</p></div></div>
+    <div class="step"><span class="n">3</span><div><b>C'est tout</b><p>À chaque nouvelle version, Obtainium t'envoie une notif. Un appui et c'est à jour, tes données restent.</p></div></div>
+    <div class="step"><span class="n">?</span><div><b>Sans Obtainium</b><p>Le bouton « Installer » télécharge l'appli directement. Android te demandera d'autoriser l'installation depuis ton navigateur : accepte. Pour mettre à jour, reviens ici et réinstalle par-dessus.</p></div></div>
   </div>
 </main>
 
 <style>
-.how{background:var(--card);border-block:1px solid var(--line)}
-.how h2{font-size:32px;margin-bottom:6px}
-.how .sub{color:var(--mute);margin:0 0 24px}
-.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;counter-reset:s}
-.step{border-top:4px solid var(--red);padding-top:14px}
-.step b{display:block;font-size:19px;margin-bottom:4px}
-.step p{margin:0 0 12px;color:var(--mute);font-size:15px}
-.alt{margin-top:26px;font-size:15px;color:var(--mute);max-width:70ch}
-@media(max-width:760px){.steps{grid-template-columns:1fr}}
-footer{padding:28px max(5vw,16px);color:var(--mute);font-size:14px;text-align:center}
+.bnav{position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--sf);display:flex;justify-content:center;gap:clamp(40px,12vw,120px);padding:8px 0 calc(8px + env(safe-area-inset-bottom))}
+.bnav button{display:grid;justify-items:center;gap:4px;background:none;border:0;cursor:pointer;font-size:12px;font-weight:500;color:var(--mute);min-width:72px}
+.bnav i{display:grid;place-items:center;width:60px;height:32px;border-radius:16px}
+.bnav svg{fill:currentColor}
+.bnav [aria-current=page]{color:var(--ink)}
+.bnav [aria-current=page] i{background:var(--gsoft);color:var(--g)}
 </style>
-<section class="band how" id="aide">
-  <div class="wrap">
-    <h2>Première fois ici ?</h2>
-    <p class="sub">Trois minutes, une seule fois, et tu n'y penses plus.</p>
-    <div class="steps">
-      <div class="step"><b>1. Installe Obtainium</b><p>C'est le « Play Store » qui surveille les applis Pépito. Prends le fichier <em>app-arm64-v8a-release.apk</em>.</p><a class="btn ghost" href="https://github.com/ImranR98/Obtainium/releases/latest">Télécharger Obtainium</a></div>
-      <div class="step"><b>2. Ajoute les applis</b><p>Ici, touche une appli pour ouvrir sa fiche, puis « Mises à jour auto ». Obtainium s'ouvre : appuie sur « Ajouter », puis « Installer ».</p></div>
-      <div class="step"><b>3. C'est tout</b><p>Quand une nouvelle version sort, Obtainium t'envoie une notif. Un appui et c'est à jour, tes données restent.</p></div>
-    </div>
-    <p class="alt">Android va te demander d'autoriser l'installation d'applis depuis Obtainium ou ton navigateur : accepte, c'est normal pour les applis hors Play Store. Tu ne veux pas d'Obtainium ? Le bouton « Installer » télécharge l'appli directement ; pour la mettre à jour, reviens ici et réinstalle par-dessus.</p>
-  </div>
-</section>
-
-<style>
-dialog{border:0;border-radius:24px;padding:0;width:min(640px,calc(100vw - 24px));max-height:calc(100dvh - 24px);background:var(--card);color:var(--ink);box-shadow:0 30px 80px rgba(0,0,0,.45)}
-dialog::backdrop{background:rgba(10,6,6,.6)}
-.dtop{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px;align-items:center;padding:22px;background:var(--c,var(--red));color:#fff}
-.dtop .ic{width:84px;height:84px}
-.dtop h2{font-size:28px}
-.x{background:rgba(0,0,0,.25);color:#fff;border:0;width:44px;height:44px;border-radius:50%;font-size:22px;cursor:pointer;align-self:start}
-.dbody{padding:22px;display:grid;gap:18px}
-.dbody h3{font-size:18px;margin-bottom:6px}
-.dbody ul{margin:0;padding-left:20px}
-.facts{display:flex;flex-wrap:wrap;gap:8px 22px;color:var(--mute);font-size:14px}
-.facts b{color:var(--ink);font-weight:700}
-.notes{white-space:pre-wrap;background:var(--bg);border-radius:14px;padding:12px 14px;font-size:15px;margin:0}
-.acts{display:flex;flex-wrap:wrap;gap:10px}
-</style>
-<dialog id="dlg" aria-labelledby="dName"></dialog>
-
-<footer>Pépito Store · les applis sont publiées depuis <a href="https://github.com/0xilos">github.com/0xilos</a> · une appli nommée « pepito-quelquechose » apparaît ici toute seule dès sa première version.</footer>
+<nav class="bnav" aria-label="Navigation">
+  <button data-go="home" data-tab="home"><i><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zm9 0h7v7h-7zM4 13h7v7H4zm9 0h7v7h-7z"/></svg></i>Applis</button>
+  <button data-go="aide" data-tab="aide"><i><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 18h2v-2h-2v2zm1-16a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 18a8 8 0 1 1 0-16 8 8 0 0 1 0 16zm0-14a4 4 0 0 0-4 4h2a2 2 0 1 1 4 0c0 2-3 1.75-3 5h2c0-2.25 3-2.5 3-5a4 4 0 0 0-4-4z"/></svg></i>Aide</button>
+</nav>
 
 <script>
 {
 const OWNER='0xilos', PREFIX='pepito-', IGNORE=['pepito-website','pepito-store','pepito-portfolio'];
 const API='https://api.github.com', KEY='pepito-store-cache-v1', TTL=10*60*1000;
-const LOGO='pepito.webp';
 // Aperçu utilisé si GitHub est injoignable (hors ligne ou trop de visites d'un coup).
 const SNAP=[
- {repo:'pepito-muscu',nom:'Pépito Muscu',accroche:'Ton carnet de muscu, simple et rapide',categorie:'Sport',couleur:'#e3262b',icone:'data:image/webp;base64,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',apkName:'PepitoMuscu.apk',version:'v2.4',date:null,notes:'',taille:726562,
+ {repo:'pepito-muscu',nom:'Pépito Muscu',accroche:'Ton carnet de muscu, simple et rapide',categorie:'Sport',couleur:'#e3262b',icone:'data:image/webp;base64,UklGRqwUAABXRUJQVlA4WAoAAAAQAAAAfwAAfwAAQUxQSGYBAAABCji2bbtNPrk1E1BlWjMQe2kCuFZF0gDIjCbnNA8HiTwC6DLokSWvpdvC/e9FxAQwZ58jx+qr2+mdlC5TXa2bI/tcb0cn1pNHKW1L1qmup8Fc901Knt25oLihqCUQWxELGj8SnyGg90dWSHgjQC0sIL4XqBrnmnz0YE1zxM8C91l/Fd4LYA1/UbsSyFr7YeRUQNvId5HAjr4J2rg0+DInGSr6OUdWEgGeVMhmhoxN178m0LW/eoZNq41HbNZY9uC5h24vRZfeojP/7/9///8B0NBZii7dQ7dHdGw8YrOGnmHTav8aNu13zQwZm46VBFlSITknGSr6OUcyaAtsDb4wwhXx25FTVDbyHWtXmLTGn8N7RBryt/Eznmfl7ycf0Zgyb3yPRWPmD2+QWMgix4/EZwjo/ZG5YoeilkBsRXSFB3Pdt7Jjdy5wPR2dWE8ey8uSdarrbZ8jx+qr2+ld+TDV1bo5si8PVlA4ICATAABQRQCdASqAAIAAPmkokEWkIqGisva90IANCWYAwyvMUQfZed7f+959T5R/Lf+x+7H5zenTzAP0//0vVc8wH66/sB70Xoo/xvqAf3n/M9Yl+43sAfqB6aP7SfCT+3P7Ve0Jg3mlPhH46faHuR692T/rE1Jvlv4Q/YecH/L8KflH/heoF7A/z/fQd1vbX0BfZ77P/w/uE9P3Uv8L+wF+rn/J47z1L2A/0P/1vuO+Uv/p8xP1P/6P8z8Bv83/uv/C+5HwXfuv7KX7lulv8dKkR8d3pvy+z+27vT9VTKNTihun+Qr3mo5GWxhdxTwykbcBVegj9yYPi17aJP/guCT2D9mTK7drz4d88YShIxlBmSExZ5eMV0YgNk6BcKtOK8KR/VRlM7psEXUG+tLixMtF2tGouFfWNqzZ1e30oBmh5obHpmvkhl0PyUYO7OLzcoGxVERrL7BerhoMwid1Xjea5bQe2gTUR2SzC+i+W+bBJnAuzkQ+TLAzh8AaZ7mwrtWFmXiyU38IdTd2DAbiDSuYiaE/l+huCAUDfxGuqtCIwJZCDX/jvF33usovHVZcoZu7947lv45afRe2eb6Eod4xx7PK0eTeG4Nidzb2a+EO0x6B9rMHb3nHF+Otj6fllcyuz6deY/g7ZK03yMNYNEj8O75WeTnIMCzeZ9IHoIb3Og3+OLHVBqnWUd7M22CRsj9JiNPajAc2BwSfzCe+7zh4yosLMbcW5EVPS7V6/LZpl1zocmdwAAD+/+VwgADpxyWbYaYUxGi+ymRq5p/r9uHIiKDG32StWzZ2O3kMM46kGq8iq7TunqqYCJIYPFZrA8V6wAPuOiSlRrJ8K4IQ9HtAP30lKlQtWJZfZGEVV5oXLNNzGuF31R3Yyxp4i36B3eJEP7MccN9yct/QOd29wcKcJPPvBuWOi/i1UhYDVabuGSXo0LIJhoDQGksMjHzeS2SleWuH1T0R8FXc1GbQUi0MhtR/yf7/g8Lu93W4zMoAG2S/3RNxmDEzMqz++q4sOWmBX0onxw4ToVa4XVlbbz1nNuxAukYg0gVnvLM0rUpD1xnZ7w2mpr4RonEX9109zwxrp9ORH4Jmsa7THYVp2Qj0KKNQth7/SUMg/P9Pue7RWQHVMJ6vLGS7boPGHVmqBJ4/ZtzUn9u3AR4yjxsctWg+TrjRRpRAJJz4YsA0XyIu37my4FEkq0LAOz9q/+SwTt7W8bJTd05lWIWXqfKM9dbFl2tw7EVrpS6r2S8ebf+OUqKMxXaIfdS3n21axEh9nREK8UVdM/et8GaUg0ahWoTnaQ322fuh3sYzUYZedkVfEIcJlvk/z/Sre69/m3kin2dP7sAD70msQOQtCwFwttQ+N74UBWQzpFq9kssfKsx7pLDUyCN+LUBIbY2xnLt/8BdqYGHxrGYC1i5URH4fGgpwS8PAJafesT9viU+yJBbGVJXpi/tGh011oXFSef/PThZpMOEqDVUBz+mCHHfKRFOxF89v9MX3rEW2DedTgvXn1gvEzIDyMYLzwvYfJ7uHOAnUniLZoEnZBzIpPdmvQgIbK53nyyAF9VfJiGxkju1NV5IeNyXK9cSb4yCOq/1LnAN58xObA4mgNakkRxtxB/wYQEOmaTvhJVCz9Px/5FcqBcWA/5qksc37L0+N3wHHXUnQotVVG0nMGHkovH8S2dgXnz4dV2m4C3tXgTFOK7aeIZJfMQFFiBh12GafvFu1h6u+qPILpBx+8ksNTXJHuiVSB1D9N7f/DPmVK/cXx25fw5uvb3tx/0FrMSK+v7YSQLEvTHM2xDOLH+Wk4hWk3WtZ/YL2+s2TbXEyq7GKU6oCg7U8+X09PDAZSG6KKx/6xiSEfBXZ8YHrEN+EUtguYowOLD1KR2lMUDgCIoETQEbZZs64B8NnsVzb2+YhYbYp2ayyA0S5QO2POW0aTv5KiB7uIWKEs5ZJP5jafyJS8DE26JfPkbLQuNPhLYXA9eCLG3Z0Qe/yQDXpM7SuclTbQ3NTMmtNgQjTAP74CTzgoVy1Aigh0qfqOBF8ftkXdx4kESe++y5es43LDz4h0pfOvLUyfuta6skvcjIzW4EYpTORvhkjEic0BUvFt5M8nUH1JT1xzy71BJYPqJZ48zU6jCQkCSJBSx4SYGSJF86uBm8jIXIaaAyyVWOv0jC076m4csyoqKJl4x0tiOax0Zgaomld/Hgw47/G10Fxlkrb7SdD5vvggtwjzWqVrUG9afvjBl+1+7lFLdG1i52478aV4QkXg/PydcO3GcD0nMXWpJk1t+Yn+rIfVNQ3ONEahn0DpquHCUN468m5a2H+zIWlHECUEM5gJGm+t6ymysPTt3ivDcb9xQ2ZHzU6WJqEnZ/xF3UpYJRzDMR62CreSVkzhil1fFoG37vQ+FarNTQA7mdTRNzZty6ZAh0+RSUfBJ9S1QE5O1mmSo8gSW4Nep528k62g87TZYJk828bJM+UOwqSRpVxv9U6+hVNJlpY/+QzJYjQp/ztVLUJOTAVIFx5M0Si5DvJFosy0uCOtm1x4rf3sC9PpzFZpAH9/U/vARvbvX1YPknSd4gmNgSr+Df3vZXO1ix/LO1yQj80gnd9ARvqeicq1cxsaYHQBKGXiNsV4orcl7WpX6QJcxhguPRaTGpVGyZjEQIMAUXx8nMuUUvm+OPY4+lxwCKNWuLXQQ1/qtEoRg002v7s4rFcuNDCLGGjAh577sr6S/WH/pWLURhuVzysgf2WZ3A/uqhdpOVpmsU8bp4cXlporyxeaGLLtZdZb0mft9ftVvGjPV+yOt4/r1fwKMUhORLQt1lbJAlB3B4o/Xi+6WahZTbTrFz5VxT/TOz0dyIffuiXMYMuImlFqW6ixZKjjZNVv1/AzgDge3p7IY3ln58mJEpDLRm6q9y9oRN1lQVGY9F2Toa2PHqyQElh//FxHvdi9IZ39RgKRAdKGR6++jyFv3SemrvaWmW1WEOKneLOLS4D2PX2S7m78V4VeWX/Y7I8NhF7/nsRF+cjYV2POOcu96EO/JGefT94dZ7/UuXObatBtqp0hrBVRZ03Khnk/zoB4riY6+/g/RK9a/uH/lo6YsCtYYhyg0mp4gfwdI0ywDQ4KUzC2k6rNpEDc27fuDoWdhq6Psl77IjTwJd6iv7EA//CGMkUj2ucsKX3a4Jb5BBTsXVLOBTWvil/vXjj21xL43fkNevhVizyfSC6VjbFlyD9GgEJ0Q4L9r5APc9x3SPtAUUFedFWIXH0kxU6QcBKekpWL/Q5VfLS6R160/V5PccTseiIWu2sOC0UXoLPaSLBqGF84o3fzHHyMPO22Uy4yKDe469F+0qwWKJnoUwdQdnOEX8zBCJZz4kO2PpNurPVf9N1rntHLd0Vf5cyuxdUa8fnYV9GlNB6mnvMxdcO58+y1ND38Jn2rhMvZLLm+2uzQ45BZW0BiVObdDrg+DB2ch1ZJNumv6OWgaKNeGPMkV4hih0PT8SF3OlIL87myxLCMMh+Rsuu4AC8v53IReFc0GBk5g0zKpsymrdCPSbSUaUn+WDVgBQjXLTxoGkrYML8dXuBzu5MRZXgn2okU8g1h40nyYlHzxzo6TSXtnIR+jTAg1/wuVxzl8Z0B0a4kQanMbSZxAs7+E3z/4Jd/N4zw7mMR/5n8vOeFfEdXsccDwHALbpDuGgDQuIvaOTbi36wTfrUlBIPj6Na9eqXcibe1AeY65gaO3OUw1hMQAjfZFWqZT2XGe0QFYoIehtjYZs7uNdUPDfQXoQJ8LVNL3jFZ1vim8IMcm1zvQ/XpN2pueHc72fuGZf843e+Cnuj8WNtj2g7f7T0xS7lCixN1S08CIpMB2Fg9NoPkzWQGZyKYcWvB+8P4GxtFOut+czpJYBvc7+OCnRk1CNoG4M9+c58AL08fRy6y0/N43hBZVVxJ1FwgVPg6H41UVfloBroVBiLnDi3lfvZEFOjeD3nrtBgOf4ji2LzB2WN1i0gO7TWOXDboq28GsFvRj3KhYtMdggea6RYTOevATCEA9VVi5j5/eKXM3y7SBv27EOyNb8ESwwwD5X8XUUSs632ycmUniCllqk2wsFy74IoFT0/xMPCzxRCAdXCDacr38ejSRqb+x5/gUeH+7X1F+O2mTK1zTbZlOsEm/UnMsVA/DAoMwMiIwc23nVpkplhre7dMY8FDfeklcj8r87gfLShbFh37lkPpOvtAf+IHMlwaqIs114pNncGGRS0SeJ6p8mbgz35LemR5ihwDv40GsfKcKoLxELPQAQsr8Hqmx9yZEO1k4BtZFIdij6zp6WDjlKu40ajpfXibOIiZMHbQ6F8WdNEeDtxCmbfaOpyXTze6R2KPa6l9hxhqLR9TIB8xIuwtQc/HXqOFcgXM4J1kUGZXtYR8VAtLsMT0j/QXEQFeiyPhN60HHW1tfxhb3e/l/l/y0O+dTgQY+9nI+xnfMWLFfp4DP+WG/JGNf3WYGH0OA00aVrhbRUIdzPp4E0cJpFGbxAaMxInBx1wZk07p/3fwhTjCt0Ch3+8WBZoNZ7DPiSh4GmneIjgiJvx1/Hb9BsDW1A3G/AaudkrOxlmkh4MtJhvHkMYGvqev7s0x5GOZYwaOjkmAbhgtyGVh6IAbo2RazSK1nH9kNa+KUlUIruA/iT81O1PjpoLhfbxdCBZDHCF/BZLLZG1TXvNfM9WYLjpswFaW9T+SfgR7vNGQghqS3Ejnmqh1/+Y56b7VQjT/VUpbs2e8bvSXw2CZu49BHBXsq4rs3ZxTX0tYqwmsqI+4NkUnmRJvY+D1yM8JvgR07VIl3ABU5z4jMxjud22GkuzkfHtLq2e9mo3rPb2PR3MIxv/oy0MTe8yLTK52S0hhiNSKukPRiPaYNmrHjCzh4GUlqZvgThEiTdiP86WkD+s3cUP+uW6gZ4rdltd2JrPUIsHRvNHGWEHxiGHv/G5QZB7zS4oOo+f7dGDU70HOjTxnbcHRfwKyTiCAk3ONK9m+cqhSa/nuX+ti+4e4shJ5xYAER2V4JL3fwkmaDS+jFzcu4Tu6gqmozVKtnBlX54Wk6IQND1Ny6uqRrZfKgdonyF+du5exYF9Zj3Xno67Uy2IfobBb8gKk/t0gpbbCza3znJxI3jQcMOqPFoE/FBmsqRk8l1h7dDJOOJjAujtzwunZE+Mwnp4hAS4dNDUqKg17RaAnwp/KzRckCJUgXfY7u04Y/pA0ZW5hgNdI8iIvKhuhAx0K/9BnF8qsxcMQmxUV0xMdqmNWGOtkMnomzN978NSwmhGLV8SHGMR890X3X3atOEXi5NzlMfGsoOJYRYRvI6XXkeqCjlzO444nTuvnglERCnkTGgrxHwKd2EQZA5uRzthRB6BGvCLiuFHxbH5viHVXxvypSsw3FLTegHmhE9RQWhpFuD3ZR1IykS84EcHGJRXV8X588sr/6u0l4PNeo5V3kGhwqbKjFsRYHPrXv9r/wVHKqQUcOGgmg5QDHiL11xsSRkggwseeeXbQflK9hwOkm+6RQdr1BMZBrqXZJn8IcD1TJHjcBHpsK2YzGrsH3+PT7xvUQAuYxfHndskdcF8sUOXUHuEJxzOcK6NSvmbpy5ocDl2W4HWNh/UeEaEuJF4hV+jIG1r9OPqCCbCUp/8uUKAlzBA1mINKxnO2tT6S1ehp3piPp9OAtG8JCxp3FRdzM80ulT16LBnIu92bXIDq+/8boEUvESoSO2iHb/BLqNRTF5h6MO5eY4c0kxmmI7ppvdY14E6SvHRzwB6uEO/O75l66b5cST36koXqHeC5XFKqs3xzTsGveQstsVOl8DBqbxkD1CGfrbXEWkQgpn951LYqcQ5HqME3s2arZQH+hpinvaqE7dbsqiLXyd9qd2t+FAppRKsQVmHZZ9CcdszVB2LZUeb0IC9JLkVbdbE9IYXsguHVTcEFN5gbKf+eOSzVOJdQxHl1mEJkl3wYPVwWBuJR3Us4sKLbCzqqaTu3RCjCSUnJI5XYk5NnDfZOuXbWj0isZLn2gcMhcnCIwK/uLHrRNVH9F1MdhNYt/eS2b1qTk7nIzYzbItkQvTKZYyv3RTDI5mO2qEYOxwXFIHaz60KsQBwjvweZbEy9Lide3/9qFVqft6Z9Ou2U1p3jCXtgIgvAZdhmOKq1hpShW9CVle5SBmAq48ppJMBvp/BckxKT1sW7w8O3dd7gKw6yFHW4Vq0g6vDdSsPkgmjXNI3I4+MJeB+3TWOuPJY2BfCuejjUWpamnyU2d6ACH1S5/RqJ+wxZyqMNluqph9viJXXGOl+5AFdV+MWAwH9jLWIFjZRLqfJBBhmQjV2obrK+JXpvaOnnx2/dkHzg9A0g7oj+yKAkXSR8YArJ1YXnd0jqhtdUepvgRSqUAK5yNTagj+o76PQXvnUTy14/PS85Mq/NUyocsIkdEKuQBq2tD9qEDfY6qhneg3zxHnwfls+M3gFZMNrH1n0TwMjb99KojElE/AIU/e/OWF8VMNump1dEwAKKfjTBQYNgMX84gJA2LuBbuOJx9f6gXXVlJvb7Hmoo3lC1O2fL1PRy/vFAAA=',apkName:'PepitoMuscu.apk',version:'v2.4',date:null,notes:'',taille:726562,dl:0,
   description:"Note tes programmes et tes charges sans prise de tête. Les charges de la dernière séance sont déjà remplies, tu coches chaque série et le minuteur de repos se lance tout seul.",
   fonctions:["Programmes Push / Pull / Legs prêts à l'emploi","Charges de la dernière séance pré-remplies","Minuteur de repos avec son et vibration","Historique, 1RM estimé, courbes et records","Compte cloud : tu retrouves tout sur un autre téléphone","Marche sans réseau"]},
- {repo:'pepito-savoir',nom:'Pépito Savoir',accroche:'Un nouveau savoir à chaque swipe',categorie:'Culture & révisions',couleur:'#ff2d6f',icone:'data:image/webp;base64,UklGRsARAABXRUJQVlA4ILQRAADQQQCdASqAAIAAPm0skUYkIqGhLJetuIANiWMAwJ46W19j/WVEr0jOb+T8p6AT0ef4ndjc8f6c/8Bv23RR+td/jbBV/F+Fv4v8x/dP7T/b/9z/efbErjv6r0K/jP25/Gf2X90vOj8Nfff/YeoF+K/zL/Hf2j9x/7ZxUIAPzz+d/6j+4/kZ6O39R6EfYT2AP5t/Xf935XHgb+kewB/RP8b/4fZn/pv/b/rfPF9Nf+L/S/AV/NP7X/xv8F2nf3a9oL9yUpWt0y9iOIBwYIMIfX///xO+GO/3VKabibaYmwyYukVElNztQV42bxzuWI012O4gMiCCZT3c4lUxbrx3jvxHT0ndVkGnA0E3/8YSFv6UI3MNxedjNEw+HXpjWMs20FxMFWyGRMA0ZX15XQKMMYCByCX55PobmZe3Yzni/uTqR6b76tq2OEMyyV2+/zABajUH0xXvUN8veeUqrFyFMGN9IuTQL1mSTz6PixOZZa6EsITZ4nVbLIoK1v4+LM/0qIWebtKp+keFu9vaJILwNyePako6SY+vwiWS+I7FfwRYAtELC9aYKV1BqQjfF/xZl/ohDBiygUHQQ426Z4m9rk0qvNrVedUWLhOVQFVg5Mr3vOoanfgmhaYHMw3m3aWGdqUokAoNbeWMmJnwhr5D3lnaNibI+CLWBYPVHT0lKYh7T1ovIbgKlyxUEWd1zcf/HxPB2q3Bbm8AAP73A22HGVT2x75emXplZ37A9Ju0FzCwoNuWuex/QrCpFlpFwbnBo8g6aiWfOSitc7YtqHlLGy4UvC8E0GHsXUIJSx2VXqeyrsQb6TEMx8iyCREw7zsSjd50C/ScSHQFqFg+A6iB1tdUi5RESRq8RVJdENfJQMn6AEJu2sPLEJRuuhVtkPvXef2pPZX0w+vMebUKhOjK0hWJWjpdU+w8Quvf0v1UTJmMxC5dnFlXh546t/Ou1HWSW2ZY0G6/u1QJyTCD3vwEiljfRZHQEBa+0ssJlWzRQYokyYtZ0lmTLuGm797Is0npnZWebi0j3+O3qNBCv3DvTu918bvmrwtM/iTuwaroOSKV/vy2s/hX4qNxXWBS8yqQA+77Il+LF3QC4X9eDIO6+TMDw/ijQIr0fb8vbdqijv+sqo/Wi1SYxemcSWCdjGCxoklTg36OFrT3Afr/CnV05aMdUhBSaApUoaB1zPBtEnmy4fWNPlphyuQPHV/CxsNUMelYMDf6epyfA5lEDjA/m9af4WhvsH3i/Owco24a5btnfXx7JtZmJQblUFfC2O1VyFZ0UoRiJAwEmLjtKYHC+wxwX1ScX2UVa414HvNUoo9IKOVh0l/v0pdI41sWTWX6DqyjGVYPvBD4Au50JFXtR+iD6vq7AxLMPgkuq1DbGon8K8KofSQpcLq7YNBApCsm9YOrPtzdOBWnLA/KP1KB6+z+R+W7U+DtkMV1UQV9w6XSPElfV38/HJTh+6wNpoViprH2p5wdT7/abRyr/VBOlLtp/EJoqEZhAOpaG62FSycqE9xwkIv8wM6vmfUCMMEgZCPjJdbvTwGNEfoSq1qhoTJXjBvXGJAD0aSPYVuaYtdxmAzt3fzxby8AIvs89WyIG6Py8Jbrsy4UE9+IfwMN+gXeXCa0gG8b/NzO1X+jCa6ABIB8phnY4wXv6jvK6DLxy0PDvSLk+a65l04Khau9P+gx2pN1du1RoNIYc90mIr7HAaixW8G/Pyd1AWkxbAfpl6Lmqp4u77pjd4nfAL7BkHRrnuIrgwwVrxx6n8j9fw2Z/iU5JZqkQ7r8E9f2YdWG4YCiD4HiG9hWPdWs69YTpLsbsUZS+EEbsiDPZhQM4cOJFcpBzMHAZnDemBuWIlcz5Ixf78pT2bmLBnev+DXTAo8uv0rwXFrxAAeJM48spwebEkxuwLXrs4/m22ibszNY1GGmP+UlLjWDmtj6fK55NTCzW+dSXcwvF3Mi0l09kq/ABDqbcbuUay8rTzjKRtecIn4BwrIVzAIZhUkqETB6v0qAX/ZhD9BMm3LJFl2oW16V7guGamlpRxj1TXrvInmU8TgVV9vk1ederL6aGLqwMpv0BBBzZ7igdaYYBJ/CFbf5m7ZWhhECB6td1542/tGv/Mc54z98XWvsGO5907Xj9Pf+Nwch/xUXRPiM3bzhXjisiC33kub7z4SWYw7kp2a53Osr0qX/aTMIdyaw7o9OXmIsBwN9XBu7jNF/SsuFy188MunlqTQDf6h4y99i4JGhvlST2pXYWflFYxhv1mb0f/bgAqbJGUKAOCSIQ90cObL10zjc7elkGUWE12z0LM3CjeShhSvs8xgn9htIR/PUyH8IlWaDMbotCq5TTbmfOE/wn77WQMIx8WWjDpoKxR0sDzJLyQWKFpqbd//AxPPV8Dlix8ljYFxrNOBiLvHjPnyvEnmKwLWwU7/pbJ/GNPYF7/8Lsho2jGNslcOlW/gtD6UO4Ax2KYEoFR0J5VY0kWs4J4mb3oPH0XrpcIPJMTXNOD8v91aNDwZb2dYORrcb67msWTgj78fyz3mBp/6eHDP5BJ3z0yVl6oE4t2GGXg7+N3NjfTbm3Ec71382rLFR46oX/J0oPKnqGB3QYReIJ1T5VxRJ6x2ZRTwjQSfk4bXP52EKqCGsTdn2Vp4+ZEKBYsFcElRMHaXGkfjvLpRt7mbOEoHupDZ8MN1azrGmuVPvpSuoLSyMZXJnfSsMQ1B9bJ0Mrq8/vGo4u0bIw1o5hD+qAOsEspxjcCUbFcSi4QXng+qbm+BYNfDg4z9ZvUmis43EBgnyxqtyGGoTgUNLswGlSb8NUDG0Zt154FF3TYpVcpxTfjo9i4HCDn1HCn6t4io7zb5+N2kkNfgg2TioIx2sNcUi+A45FKgxrBzzBmfMn0fay196YCQixXihZWdmPVC9Ha6BXem8WcP//n84SrCToH7tcupIIZi9S4PeJKqHvTO7CHLFH0yZL7kHrIVXan7/qtLB8tp6t2V2ErATFN9uZ9qSfALmynPdYEsa3WciYT8q/1NI/GKU6gv61KOcikV9GuS9MenFG9pxe6t9Sc8m84PSKqopqcChFno1tuCzdLRX/58OPzPPwj68U5AHB1HIBKhcKoqgcpuVRm2sxPAirbPAp5VTYuMqNCPE0CydmOpcnXStMmqOiKA0jNP3JHuGk2CBm0A3UyfTIljJ4ZWEZ1e2o6AqntX9QSQV0VMDi3HY+58+8D/gz3mtg7zrSfJtwP3bnP/KZYiVFCvsa/N5POt91lp00+ggbfzJXfByuscSz/AZRj9qlN96VxlbfJYrvQ56ZjCBuwEdKSFGzoSLcoQBhNovy9B4gfpgYY9G3gjJN8OAxkE+wTddmRf71CX6Lz0zIt5aop9DTUzOkYBHid1GaKswjE06oSbfFmxNKHnXHoVBoa7BqRZQvsYaUEtUY0o8oPSSZY2l9v4DbfdGJ4i7dNYg8aNyG68DILr99AdYRD/JFea1CDfee0/c/lMHTpEyYJaeZmhmAT/PwFQrBQSZUn3FU3p8xexUCs0tAseoVWyKtd4n1VFH2iTt6tlCJF8bU00MgJ7Ytg1WuF2K1GOq2cbH0qhpPTbTO+vimj9FKr9XxUQqtpxZXJJMAFICZ4KNyOJCHYnvUjDfst67DhM0muGteUPDm0hCmjojIw9msUsdPOU6V/mTrIW7f1dm95F6N/935pfp4KBlRT5jPnZp7YncFGF6Y/DWPpobRa6tq6GPtXbC1l0/1EyhuNRUtITCD7Y4uJz6TfJLO6MT0Io8qmLPyF4c3XdG+zP6O/itIAQkbEW69F+0nB3VxEHpJaQGxYrP+W1jfkcSPlH//66RsZi+i6iLmyW0VcoHkT8Bm3rYkCVqqRk3vfR2Ek1kbVRnBFxvNf/x55oDKt3HEY5XSwvy9+pfUUQrhVp7rmhM9DaxY1iXts3/NOsq7Kuw+91kDdn6BFlV+6ba5X/81hCFsswxPR9Nj1R2vf2dfwFgOFXrftuP2uGEueGi+sGQTZib/oR26q+7UBG04mwixu/uFthjnRdrkizfus0Ks9F4MxuYhhwjFNzYqLnSJlU+VCtqxzDb2Htu7/we7cR1/0q1onA1hIKTYwda0o3S28Lk7f2YO5G0CF+EH9SFJ6In7i/XYolVyq9VB9gt2lK70EoZGu+nyP1gV7O8FU4WQDkK7VxS9zysrYLgiu7o2nG5LOGykEAGQbahPrZMx5BmoGgncTq6O1Z2n+ZMF1n9FoaPgxlI677N/uouWDcV+WWQBtFvRT/3l9k9MERCmRdGx5YT1ATNx1xoSdxiKSTpA/s57hHaGt9TL7JOQGlyiaYskDsorVsPcXbWh6LPKvSaabCOSH20P0FqtMFvvJmTmi9Q+pc1z7qA8lykWPZvQ1W44wmsu/OdepkqdO/7qEhQOh7UdnGBuTm813cHliLUMoLm7TSt+2NHiERD8WeDvo13MW68h76HrwHYNt4m68NX1Rq1FP8bLrycRFcmSYrx4niECHEwpOezYrTPRGNE7uQ8vQ7wTOk/p4uLZ4RSFylvWJ+rlQgcqCtqbWG56ddWRhdf0JEGal8TkgS0Bdfh/26Rk0GBnwlbSgLJ5D76al/WUX0CJBtTD2CbcE4F5Ke1iJVm/AUJE/hO98U1X2W3LOWdhU9iOCaaRAKd7Ul/P7v81jS00Ppg8+ZSaShNfkeVuG8qCdiBsdn6rocUm8RYkWFCokcLkFVEZ9u7FdTfwe2yPcBY/Rm0NC1ROW7Gwp0ofO48BY+4uoZpd2FNZDZ5qq8l50zK541k0wv8/vpB8XeDee694zr1xqyvAZwFFkyeMp4+D//Iv+ymqX7yOqvU1u6NmxoyoRFn3419Tp2OOYc/cpGYQku1lczVkH2iYlZouaiMOZtVY6xMrYrDqJpBwgB73teHe6CmVMD3azXfGCYHFyVZ3ZtHAUGwFhviM4kJsx6FiROi1/Sh6pgInpijbP9zw8vTc+OjOhYx3ytjI8QT0ONFbvcQydyco4T29UOU8BQ5EE1sS1/yNY0s4guuWe0SkXt8zyJNeKpKyYY9rzxPN1gGnWJpUF5btgmL3vB9wvoMcN8iR4xHrU5mObJKf4MK1nVYoujQam3mrhf+7+43zH8ObnGyK84KSRX5zYYNqgE1PnAdNayC4EYGOvNJHsUpULImEygIiWphXTsHwPJbb/woP9FZ3xFimSynCYqSUvrZeLUOk6ESxNkTdcC+FoUoJ4nM+wY58vnJBLFbueEkWtb3bcBwznu2ig6OLBNxnbjyjzoyue2wZ30CeOpzpvlIxlEPQSfOQ3srGmourFa038fyn3I/KAnC4hZ3b2dtTptCT3XAmVgtQpQQG8X1R8r+9+EjXqji7NBNHfDdYaB4yfY9+DlK0A2mapXNSrb7xrzXOaxEk7dstbdWrbIhJiZPpP3SwV8v0xKl5vgcdTgbj4+ndflCinDx/0AQNlW3UCqthE+pus/13H4C+Mos+o4G1mHxMlyFx4GG79SsCgext0Xk2loHeu3Bgc/R/eCT7+OkucRg8LcwsROkbupYLyNAL3APbwiRjfjKwBa13d7/YAVH7dBQW1JbwpQiWk8H14gbAzT/XlorSUvJSh+aEFdCeFVy2J1nOvjwj+AKqnESMGayU1fGKE0cWwZ+9QIdKcI/jgrtWvA3AqY06KkFNwclBOB4yv++ULVatec9IA+jH36Q7W0jcToRAerqb43nN5K3rMP+BJ36LaysyHQ2GdmB2wcjyQQE3EY2zwvuIrzER3O0x81U+pQhkqMVGV74J1olQY5x7bqHVL00XuCSl68CmaCbuZjjKxLWTRR+B/b/EAqn9D76egTGLiyjZzvYVI6hEIf8QtPMBOOWpOEOAbzByD4ovKQ13mKIUED6d+B9AWRnj5s+Gi4DKC6MWUdtbp5t+WbXNsiRpnAG8QhB5jM5x+nUchotFlto80Uy8iGayzXEd0KTZJvgobmPvyV1QHoinlE2wy826mPMjIwCzexkKraZ3lAYhR5h85n2h1LkRSLX1ejEjDekg91o6r7PNgNbqkPBu0pGkAPMqdREg22RdgAAAA==',apkName:'PepitoSavoir.apk',version:'v1.0',date:null,notes:'',taille:0,
+ {repo:'pepito-savoir',nom:'Pépito Savoir',accroche:'Un nouveau savoir à chaque swipe',categorie:'Culture & révisions',couleur:'#ff2d6f',icone:'data:image/webp;base64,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',apkName:'PepitoSavoir.apk',version:'v1.0',date:null,notes:'',taille:0,dl:0,
   description:"Un fil vertical façon réseau social, mais pour apprendre : culture générale et révisions BTS SIO SISR, avec un mini quiz pour vérifier que c'est rentré.",
   fonctions:["Un savoir par écran, tu swipes pour le suivant","Culture G et révisions BTS SIO SISR","Quiz rapides pour tester ta mémoire","De nouveaux savoirs à chaque mise à jour"]}
 ];
@@ -158,9 +180,10 @@ const gh=r=>'https://github.com/'+OWNER+'/'+r;
 const apkUrl=a=>a.apk||gh(a.repo)+'/releases/latest/download/'+encodeURIComponent(a.apkName||'app.apk');
 const obt=a=>'obtainium://add/'+gh(a.repo);
 const mo=b=>b?(b/1048576).toFixed(1).replace('.',',')+' Mo':'';
-function quand(d){if(!d)return '';const j=Math.floor((Date.now()-new Date(d))/864e5);return j<1?"aujourd'hui":j<2?'hier':j<30?'il y a '+j+' jours':new Date(d).toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'})}
+function quand(d){if(!d)return '';const j=Math.floor((Date.now()-new Date(d))/864e5);return j<1?"aujourd'hui":j<2?'hier':j<30?'il y a '+j+' j':new Date(d).toLocaleDateString('fr-FR',{day:'numeric',month:'short',year:'numeric'})}
 const neuf=a=>a.date&&Date.now()-new Date(a.date)<7*864e5;
-const icon=(a,cls)=>a.icone?'<img class="ic '+(cls||'')+'" src="'+esc(a.icone)+'" alt="" loading="lazy">':'<span class="ic '+(cls||'')+'" style="display:grid;place-items:center;background:'+esc(a.couleur)+';color:#fff;font:900 28px Archivo">'+esc(a.nom[0]||'P')+'</span>';
+const icon=a=>a.icone?'<img class="ic" src="'+esc(a.icone)+'" alt="" loading="lazy">':'<span class="ic" style="display:grid;place-items:center;background:'+esc(a.couleur)+';color:#fff;font:700 26px Roboto">'+esc((a.nom||'P')[0])+'</span>';
+const sous=a=>esc(a.categorie)+' · '+(a.version?esc(a.version)+(a.taille?' · '+esc(mo(a.taille)):''):'bientôt');
 
 async function j(u){const r=await fetch(u,{headers:{Accept:'application/vnd.github+json'}});if(!r.ok)throw new Error(r.status);return r.json()}
 async function live(){
@@ -172,7 +195,7 @@ async function live(){
     try{rel=await j(API+'/repos/'+OWNER+'/'+r.name+'/releases/latest')}catch(e){}
     const as=(rel&&rel.assets)||[];
     const apk=as.find(x=>x.name===m.apk)||as.find(x=>/\.apk$/i.test(x.name));
-    return {repo:r.name,nom:m.nom||joli(r.name),accroche:m.accroche||r.description||'',description:m.description||r.description||'',categorie:m.categorie||'Appli',couleur:m.couleur||'#e3262b',
+    return {repo:r.name,nom:m.nom||joli(r.name),accroche:m.accroche||r.description||'',description:m.description||r.description||'',categorie:m.categorie||'Appli',couleur:m.couleur||'#01875f',
       icone:m.icone?(/^https?:/.test(m.icone)?m.icone:raw+m.icone):null,fonctions:Array.isArray(m.fonctions)?m.fonctions:[],apkName:m.apk||'',
       version:rel?rel.tag_name:null,date:rel?rel.published_at:null,notes:rel?(rel.body||''):'',apk:apk?apk.browser_download_url:null,taille:apk?apk.size:0,dl:apk?apk.download_count:0,pushed:r.pushed_at};
   }));
@@ -180,49 +203,63 @@ async function live(){
 function lire(){try{return JSON.parse(localStorage.getItem(KEY))}catch(e){return null}}
 function ecrire(apps){try{localStorage.setItem(KEY,JSON.stringify({t:Date.now(),apps}))}catch(e){}}
 
-let APPS=[];
-function boutons(a,petit){
-  const ok=!!a.version;
-  return '<a class="btn main" href="'+esc(apkUrl(a))+'"'+(ok?'':' aria-disabled="true"')+'>'+(ok?'Installer':'Bientôt')+'</a>'+
-    (petit?'':'<a class="btn ghost" href="'+esc(obt(a))+'"'+(ok?'':' aria-disabled="true"')+'>Mises à jour auto</a>');
-}
-function rendre(source){
-  const tri=[...APPS].sort((a,b)=>(!!b.version-!!a.version)||String(b.date||b.pushed||'').localeCompare(String(a.date||a.pushed||'')));
-  const f=tri[0];
-  $('#feat').innerHTML=f?icon(f)+'<div><div class="tag">'+(neuf(f)?'Nouvelle version · ':'À la une · ')+esc(f.categorie)+'</div><h2>'+esc(f.nom)+'</h2><p>'+esc(f.accroche)+'</p></div><div class="acts">'+boutons(f)+'</div>':'<p>Aucune appli publiée pour l\'instant.</p>';
-  $('#grid').innerHTML=tri.length?tri.map(a=>'<article class="card" tabindex="0" role="button" data-r="'+esc(a.repo)+'" aria-label="Voir '+esc(a.nom)+'">'+icon(a)+
-    '<div><h3>'+esc(a.nom)+'</h3><div class="cat">'+esc(a.categorie)+'</div><p>'+esc(a.accroche)+'</p></div>'+
-    '<div class="meta">'+(a.version?'<span>'+esc(a.version)+'</span>'+(neuf(a)?'<span class="pill">Nouveau</span>':a.date?'<span>'+esc(quand(a.date))+'</span>':''):'<span class="pill soon">Pas encore publiée</span>')+boutons(a,true)+'</div></article>').join(''):'<div class="empty">Aucune appli « pepito-… » trouvée sur GitHub.</div>';
-  const n=tri.filter(a=>a.version).length;
-  $('#count').textContent=n+' appli'+(n>1?'s':'')+' disponible'+(n>1?'s':'');
-  $('#state').textContent=source==='live'?'À jour':source==='cache'?'Récent':'Hors ligne';
-  $('#note').textContent=source==='snap'?"GitHub ne répond pas pour l'instant : la liste affichée peut dater un peu. Les boutons Installer donnent quand même la dernière version.":'';
+let APPS=[],CAT='Toutes',SRC='snap';
+const trier=l=>[...l].sort((a,b)=>(!!b.version-!!a.version)||String(b.date||b.pushed||'').localeCompare(String(a.date||a.pushed||'')));
+function accueil(){
+  const q=$('#q').value.trim().toLowerCase();
+  const cats=['Toutes',...new Set(APPS.map(a=>a.categorie))];
+  if(!cats.includes(CAT))CAT='Toutes';
+  $('#chips').innerHTML=cats.map(c=>'<button class="chip" aria-pressed="'+(c===CAT)+'" data-c="'+esc(c)+'">'+esc(c)+'</button>').join('');
+  const tri=trier(APPS);
+  $('#rail').innerHTML=tri.map(a=>'<button class="hero" data-r="'+esc(a.repo)+'" style="--c:'+esc(a.couleur)+'"><div class="art">'+icon(a)+'</div><div class="row">'+icon(a)+'<div><div class="t">'+esc(a.nom)+'</div><div class="s">'+esc(a.accroche)+'</div></div></div></button>').join('');
+  $('#tiles').innerHTML=tri.map(a=>'<button class="tile" data-r="'+esc(a.repo)+'">'+icon(a)+'<div class="t">'+esc(a.nom)+'</div><div class="s">'+(a.date?esc(quand(a.date)):esc(a.version||'bientôt'))+'</div></button>').join('');
+  const vis=tri.filter(a=>(CAT==='Toutes'||a.categorie===CAT)&&(!q||(a.nom+' '+a.accroche+' '+a.categorie+' '+a.description).toLowerCase().includes(q)));
+  $('#pour').hidden=!!q||CAT!=='Toutes';
+  $('#lt').textContent=q?'Résultats':CAT==='Toutes'?'Toutes les applis':CAT;
+  $('#list').innerHTML=vis.length?vis.map(a=>'<button class="item" data-r="'+esc(a.repo)+'">'+icon(a)+'<div><div class="t">'+esc(a.nom)+(neuf(a)?'<span class="new">Nouveau</span>':'')+'</div><div class="s">'+sous(a)+'</div></div></button>').join(''):'<p class="none">Aucune appli ne correspond à ta recherche.</p>';
+  const n=APPS.filter(a=>a.version).length;
+  $('#count').textContent=n+' appli'+(n>1?'s':'');
+  $('#note').textContent=SRC==='snap'?"GitHub ne répond pas pour l'instant : la liste peut dater un peu. Les boutons Installer donnent quand même la dernière version.":'';
 }
 function fiche(repo){
-  const a=APPS.find(x=>x.repo===repo);if(!a)return;
-  const d=$('#dlg');
-  d.style.setProperty('--c',a.couleur);
-  d.innerHTML='<div class="dtop">'+icon(a)+'<div><h2 id="dName">'+esc(a.nom)+'</h2><div>'+esc(a.categorie)+'</div></div><button class="x" aria-label="Fermer">×</button></div>'+
-   '<div class="dbody"><p style="margin:0">'+esc(a.description)+'</p>'+
-   '<div class="facts">'+(a.version?'<span>Version <b>'+esc(a.version)+'</b></span>':'<span><b>Pas encore publiée</b></span>')+(a.date?'<span>Sortie <b>'+esc(quand(a.date))+'</b></span>':'')+(a.taille?'<span>Taille <b>'+esc(mo(a.taille))+'</b></span>':'')+(a.dl?'<span><b>'+esc(a.dl)+'</b> téléchargements</span>':'')+'</div>'+
-   '<div class="acts">'+boutons(a)+'</div>'+
-   (a.fonctions.length?'<div><h3>Ce qu\'elle fait</h3><ul>'+a.fonctions.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div>':'')+
-   (a.notes?'<div><h3>Quoi de neuf</h3><p class="notes">'+esc(a.notes)+'</p></div>':'')+
-   '<a href="'+esc(gh(a.repo))+'" style="color:var(--mute);font-size:14px">Voir le code sur GitHub</a></div>';
-  d.querySelector('.x').onclick=()=>d.close();
-  if(d.showModal)d.showModal();else d.setAttribute('open','');
+  const a=APPS.find(x=>x.repo===repo);
+  const retour='<button class="back" data-go="home"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M20 11H7.8l5.6-5.6L12 4l-8 8 8 8 1.4-1.4L7.8 13H20z"/></svg>Retour</button>';
+  if(!a){$('#fiche').innerHTML=retour+'<p class="none">Cette appli est introuvable.</p>';return}
+  const ok=!!a.version;
+  $('#fiche').innerHTML=retour+
+   '<div class="fh">'+icon(a)+'<div><h1>'+esc(a.nom)+'</h1><div class="dev">Pépito</div><div>'+(ok?(a.date?'Mise à jour '+esc(quand(a.date)):'Disponible'):'Pas encore publiée')+'</div></div></div>'+
+   '<div class="stats"><div><b>'+esc(a.version||'—')+'</b><span>Version</span></div><div><b>'+esc(mo(a.taille)||'—')+'</b><span>Taille</span></div><div><b>'+(a.dl?esc(a.dl):'—')+'</b><span>Téléchargements</span></div></div>'+
+   '<div class="acts"><a class="btn go" href="'+esc(apkUrl(a))+'"'+(ok?'':' aria-disabled="true"')+'>'+(ok?'Installer':'Bientôt disponible')+'</a><a class="btn out" href="'+esc(obt(a))+'"'+(ok?'':' aria-disabled="true"')+'>Mises à jour auto</a></div>'+
+   '<p class="hint">« Mises à jour auto » ajoute l\'appli dans Obtainium, qui te prévient à chaque nouvelle version. <a href="#aide" style="color:var(--g)">Comment ça marche</a></p>'+
+   '<section class="blk"><h2>À propos de cette appli</h2><p>'+esc(a.description)+'</p>'+(a.fonctions.length?'<ul>'+a.fonctions.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':'')+'<span class="cat2">'+esc(a.categorie)+'</span></section>'+
+   (a.notes?'<section class="blk"><h2>Nouveautés</h2><p class="notes">'+esc(a.notes)+'</p></section>':'')+
+   '<section class="blk"><h2>Infos sur l\'appli</h2><dl class="info"><dt>Version</dt><dd>'+esc(a.version||'—')+'</dd><dt>Mise à jour</dt><dd>'+esc(a.date?new Date(a.date).toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'}):'—')+'</dd><dt>Développeur</dt><dd>Pépito</dd><dt>Code source</dt><dd><a href="'+esc(gh(a.repo))+'">'+esc('github.com/'+OWNER+'/'+a.repo)+'</a></dd></dl></section>';
 }
-$('#grid').addEventListener('click',e=>{if(e.target.closest('a'))return;const c=e.target.closest('.card');if(c)fiche(c.dataset.r)});
-$('#grid').addEventListener('keydown',e=>{const c=e.target.closest('.card');if(c&&(e.key==='Enter'||e.key===' ')&&!e.target.closest('a')){e.preventDefault();fiche(c.dataset.r)}});
-$('#dlg').addEventListener('click',e=>{if(e.target.id==='dlg')e.target.close()});
-$('#logoS').src=LOGO;$('#logoL').src=LOGO;
+function vue(){
+  const h=decodeURIComponent(location.hash.slice(1));
+  const v=h==='aide'?'aide':h.startsWith(PREFIX)?'fiche':'home';
+  $('#home').hidden=v!=='home';$('#fiche').hidden=v!=='fiche';$('#aide').hidden=v!=='aide';
+  if(v==='fiche')fiche(h);
+  const tab=v==='aide'?'aide':'home';
+  document.querySelectorAll('.bnav button').forEach(b=>{if(b.dataset.tab===tab)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
+}
+function accueilVue(){try{history.pushState('',document.title,location.pathname+location.search)}catch(e){location.hash=''}vue()}
+document.addEventListener('click',e=>{
+  const r=e.target.closest('[data-r]');if(r){location.hash=r.dataset.r;window.scrollTo(0,0);return}
+  const g=e.target.closest('[data-go]');if(g){if(g.dataset.go==='home')accueilVue();else location.hash=g.dataset.go;window.scrollTo(0,0);return}
+  const c=e.target.closest('[data-c]');if(c){CAT=c.dataset.c;accueil()}
+});
+$('#q').addEventListener('input',()=>{if($('#home').hidden)accueilVue();accueil()});
+addEventListener('hashchange',vue);
+function tout(){accueil();vue()}
 
 (async()=>{
   const c=lire();
-  if(c&&c.apps){APPS=c.apps;rendre('cache')}else{APPS=SNAP;rendre('snap')}
+  if(c&&c.apps){APPS=c.apps;SRC='cache'}else{APPS=SNAP;SRC='snap'}
+  tout();
   if(c&&Date.now()-c.t<TTL)return;
-  try{const a=await live();if(a.length){APPS=a;ecrire(a);rendre('live')}}
-  catch(e){if(!c){APPS=SNAP;rendre('snap')}}
+  try{const a=await live();if(a.length){APPS=a;SRC='live';ecrire(a);tout()}}
+  catch(e){if(!c){APPS=SNAP;SRC='snap';tout()}}
 })();
 }
 </script>
