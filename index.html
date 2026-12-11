@@ -108,7 +108,7 @@ button{font:inherit;color:inherit}
 .stats div{flex:1 0 86px;text-align:center;padding:0 12px;border-left:1px solid var(--line)}
 .stats div:first-child{border-left:0}
 .stats b{display:block;font-weight:500;white-space:nowrap}.stats span{font-size:13px;color:var(--mute);white-space:nowrap}
-.acts{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;max-width:360px}
+.acts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;max-width:560px}
 .acts .btn{width:100%}
 .hint{font-size:13px;color:var(--mute);margin:10px 0 0;max-width:560px}
 .blk{margin-top:30px;max-width:720px}
@@ -121,7 +121,7 @@ button{font:inherit;color:inherit}
 .info{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 24px;font-size:15px;margin:0}
 .info dt{color:var(--mute)}.info dd{margin:0}
 .info a{color:var(--g);overflow-wrap:anywhere}
-@media(max-width:520px){.fh .ic{width:72px;height:72px}.acts{max-width:none}}
+@media(max-width:520px){.fh .ic{width:72px;height:72px}.acts{grid-template-columns:1fr}}
 </style>
 <main id="fiche" class="wrap" hidden aria-live="polite"></main>
 
@@ -141,9 +141,9 @@ button{font:inherit;color:inherit}
   <p>Trois minutes, une seule fois, et tes applis se mettent à jour toutes seules.</p>
   <div class="steps">
     <div class="step"><span class="n">1</span><div><b>Installe Obtainium</b><p>C'est l'appli qui surveille les applis Pépito et te prévient des mises à jour. Prends le fichier <em>app-arm64-v8a-release.apk</em>.</p><a class="btn out" href="https://github.com/ImranR98/Obtainium/releases/latest">Télécharger Obtainium</a></div></div>
-    <div class="step"><span class="n">2</span><div><b>Installe les applis</b><p>Reviens ici, ouvre la fiche d'une appli et appuie sur « Installer ». Obtainium s'ouvre sur la bonne appli : appuie sur « Ajouter », puis « Installer ». Il télécharge et installe tout seul, tu confirmes juste quand Android le demande.</p></div></div>
+    <div class="step"><span class="n">2</span><div><b>Ajoute les applis</b><p>Ouvre la fiche d'une appli ici, puis « Mises à jour auto ». Obtainium s'ouvre : appuie sur « Ajouter », puis « Installer ».</p></div></div>
     <div class="step"><span class="n">3</span><div><b>C'est tout</b><p>À chaque nouvelle version, Obtainium t'envoie une notif. Un appui et c'est à jour, tes données restent.</p></div></div>
-    <div class="step"><span class="n">?</span><div><b>Sans Obtainium</b><p>Sous le bouton « Installer », le lien « Télécharger l'APK » récupère le fichier directement : ouvre-le une fois téléchargé. Android te demandera d'autoriser l'installation depuis ton navigateur : accepte. Pour mettre à jour, reviens ici et réinstalle par-dessus.</p></div></div>
+    <div class="step"><span class="n">?</span><div><b>Sans Obtainium</b><p>Le bouton « Installer » télécharge l'appli directement. Android te demandera d'autoriser l'installation depuis ton navigateur : accepte. Pour mettre à jour, reviens ici et réinstalle par-dessus.</p></div></div>
   </div>
 </main>
 
@@ -178,11 +178,7 @@ const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const joli=n=>n.replace(PREFIX,'Pépito ').replace(/-/g,' ').replace(/ (\w)/g,(m,c)=>' '+c.toUpperCase());
 const gh=r=>'https://github.com/'+OWNER+'/'+r;
 const apkUrl=a=>a.apk||gh(a.repo)+'/releases/latest/download/'+encodeURIComponent(a.apkName||'app.apk');
-const ANDROID=/Android/i.test(navigator.userAgent);
-// Sur Android : ouvre Obtainium sur l'appli (il télécharge et installe tout seul).
-// Si Obtainium n'est pas installé, Chrome ouvre la page Aide à la place.
-const obt=a=>'intent://add/'+gh(a.repo)+'#Intent;scheme=obtainium;S.browser_fallback_url='+encodeURIComponent(location.origin+location.pathname+'#aide')+';end';
-const inst=a=>ANDROID?obt(a):apkUrl(a);
+const obt=a=>'obtainium://add/'+gh(a.repo);
 const mo=b=>b?(b/1048576).toFixed(1).replace('.',',')+' Mo':'';
 function quand(d){if(!d)return '';const j=Math.floor((Date.now()-new Date(d))/864e5);return j<1?"aujourd'hui":j<2?'hier':j<30?'il y a '+j+' j':new Date(d).toLocaleDateString('fr-FR',{day:'numeric',month:'short',year:'numeric'})}
 const neuf=a=>a.date&&Date.now()-new Date(a.date)<7*864e5;
@@ -233,8 +229,8 @@ function fiche(repo){
   $('#fiche').innerHTML=retour+
    '<div class="fh">'+icon(a)+'<div><h1>'+esc(a.nom)+'</h1><div class="dev">Pépito</div><div>'+(ok?(a.date?'Mise à jour '+esc(quand(a.date)):'Disponible'):'Pas encore publiée')+'</div></div></div>'+
    '<div class="stats"><div><b>'+esc(a.version||'—')+'</b><span>Version</span></div><div><b>'+esc(mo(a.taille)||'—')+'</b><span>Taille</span></div><div><b>'+(a.dl?esc(a.dl):'—')+'</b><span>Téléchargements</span></div></div>'+
-   '<div class="acts"><a class="btn go" href="'+esc(inst(a))+'"'+(ok?'':' aria-disabled="true"')+'>'+(ok?'Installer':'Bientôt disponible')+'</a></div>'+
-   '<p class="hint">'+(ANDROID?'L\'installation passe par Obtainium : il télécharge, installe, puis te prévient à chaque mise à jour. Pas encore Obtainium ? Le bouton t\'emmène à l\'<a href="#aide" style="color:var(--g)">aide</a>. ':'')+(ok?'<a href="'+esc(apkUrl(a))+'" style="color:var(--g)">Télécharger l\'APK</a> à la main.':'')+'</p>'+
+   '<div class="acts"><a class="btn go" href="'+esc(apkUrl(a))+'"'+(ok?'':' aria-disabled="true"')+'>'+(ok?'Installer':'Bientôt disponible')+'</a><a class="btn out" href="'+esc(obt(a))+'"'+(ok?'':' aria-disabled="true"')+'>Mises à jour auto</a></div>'+
+   '<p class="hint">« Mises à jour auto » ajoute l\'appli dans Obtainium, qui te prévient à chaque nouvelle version. <a href="#aide" style="color:var(--g)">Comment ça marche</a></p>'+
    '<section class="blk"><h2>À propos de cette appli</h2><p>'+esc(a.description)+'</p>'+(a.fonctions.length?'<ul>'+a.fonctions.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':'')+'<span class="cat2">'+esc(a.categorie)+'</span></section>'+
    (a.notes?'<section class="blk"><h2>Nouveautés</h2><p class="notes">'+esc(a.notes)+'</p></section>':'')+
    '<section class="blk"><h2>Infos sur l\'appli</h2><dl class="info"><dt>Version</dt><dd>'+esc(a.version||'—')+'</dd><dt>Mise à jour</dt><dd>'+esc(a.date?new Date(a.date).toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'}):'—')+'</dd><dt>Développeur</dt><dd>Pépito</dd><dt>Code source</dt><dd><a href="'+esc(gh(a.repo))+'">'+esc('github.com/'+OWNER+'/'+a.repo)+'</a></dd></dl></section>';
